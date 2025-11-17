@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Space alert</title>
+    <script>
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space') {
+                alert('Thank You');
+                window.close();
+            } else {
+                alert('Invalid Key');
+            }
+        });
+    </script>
+</head>
+<body>
+    <p>Press the spacebar to say thank you and close this window</p>
+</body>
+</html>

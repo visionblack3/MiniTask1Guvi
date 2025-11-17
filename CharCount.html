@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character Count</title>
+    <style>
+        textarea {
+            width: 300px;
+            height: 120px;
+            padding: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Type in the Textarea and see count in console</h2>
+    <textarea id="myTextarea" placeholder="Type Something..."></textarea>
+
+    <script>
+        const textarea = document.getElementById('myTextarea');
+
+        textarea.addEventListener('input', () => {
+            const length = textarea.value.length;
+            console.log('Character Count:', length);
+        });
+    </script>
+</body>
+</html>

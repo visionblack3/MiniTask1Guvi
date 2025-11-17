@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Password Validation</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            align-items: center;    
+            justify-content: center; 
+            background-color: #f0f0f0;
+        }
+        form {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: palevioletred;
+            border: none;
+            color: white;
+            border-radius: 4px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <form id="loginForm" novalidate>
+        <h2>Login Form</h2>
+        <label for="email">Email Id :</label>
+        <input type="email" id="email" name="email" />
+        <div id="emailError" class="error"></div>
+
+        <label for="password">Password :</label>
+        <input type="password" id="password" name="password" />
+        <div id="passwordError" class="error"></div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', function(event) {
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+
+            let valid = true;
+            const email = form.email.value.trim();
+            const password = form.password.value;
+
+            if (!email.endsWith('.gmail.com')) {
+                document.getElementById('emailError').textContent = 'Email must end with ".gmail.com".';
+                valid = false;
+            }
+
+            const hasUppercase = /[A-Z]/.test(password);
+            const hasLowercase = /[a-z]/.test(password);
+            if (!(hasUppercase && hasLowercase)) {
+                document.getElementById('passwordError').textContent = 'Password must contain at least one uppercase and one lowercase letter.';
+                valid = false;
+            }
+
+            if (!valid) {
+                event.preventDefault(); 
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Equation </title>
+    <style>
+        .equation {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 24px;
+            margin: 40px;
+            text-align: center;
+        }
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 4px;
+        }
+        .fraction > span {
+            display: block;
+            padding: 0 4px;
+        }
+        .fraction .top {
+            border-bottom: 1px solid #000;
+            font-weight: bold;
+        }
+        .fraction .bottom {
+            font-weight: bold;
+        }
+        .superscript {
+            vertical-align: super;
+            font-size: 0.6em;
+        }
+    </style>
+</head>
+<body>
+    <div class="equation">
+        <span class="fraction">
+            <span class="top">d<span class="superscript">2</span>u</span>
+            <span class="bottom">dt<span class="superscript">2</span></span>
+        </span> = C<span class="superscript">2</span> 
+        <span class="fraction">
+            <span class="top">d<span class="superscript">2</span>u</span>
+            <span class="bottom">dx<span class="superscript">2</span></span>
+        </span>
+    </div>
+</body>
+</html>

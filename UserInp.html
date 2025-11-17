@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Input Display</title>
+</head>
+<body>
+    <h2>Enter and Display Value in Span</h2>
+    <button id="getValueBtn">Enter Value</button>
+    <p>Your input: <span id="displaySpan"></span></p>
+
+    <script>
+        const button = document.getElementById('getValueBtn');
+        const displaySpan = document.getElementById('displaySpan');
+
+        button.addEventListener('click', () => {
+            const userInput = prompt('Please enter some value:');
+            if (userInput !== null && userInput.trim() !== '') {
+                displaySpan.textContent = userInput;
+            } else {
+                displaySpan.textContent = 'No input';
+            }
+        });
+    </script>
+</body>
+</html>

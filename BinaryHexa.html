@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decimal to Binary and Hexa Converter</title>
+</head>
+<body>
+    <h2>Decimal to Binary or Hexadecimal Converter</h2>
+    <label for="decimalInput">Enter Decimal Number:</label>
+    <input type="number" id="decimalInput" min="0" />
+    <br /><br />
+
+    <label>
+        <input type="radio" name="conversionType" value="binary" checked />
+        Binary
+    </label>
+    <label>
+        <input type="radio" name="conversionType" value="hex" />
+        Hexadecimal
+    </label>
+    <br /><br />
+
+    <button id="convertBtn">Convert</button>
+    <h3>Result: <span id="result"></span></h3>
+
+    <script>
+        const decimalInput = document.getElementById('decimalInput');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultSpan = document.getElementById('result');
+
+        convertBtn.addEventListener('click', () => {
+            const decimalValue = Number(decimalInput.value);
+            if (isNaN(decimalValue) || decimalValue < 0) {
+                alert('Please enter a valid non-negative decimal number.');
+                resultSpan.textContent = '';
+                return;
+            }
+            const conversionType = document.querySelector('input[name="conversionType"]:checked').value;
+
+            let convertedValue = '';
+            if (conversionType === 'binary') {
+                convertedValue = decimalValue.toString(2);
+            } else {
+                convertedValue = decimalValue.toString(16).toUpperCase();
+            }
+
+            resultSpan.textContent = convertedValue;
+        });
+    </script>
+</body>
+</html>

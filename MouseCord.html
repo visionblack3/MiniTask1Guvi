@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mouse Coordinates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Click the mouse</h2>
+    <p>Your click coordinates are: <span id="coords"></span></p>
+
+    <script>
+        const coordsSpan = document.getElementById('coords');
+
+        document.addEventListener('click', function(event) {
+            const x = event.clientX;
+            const y = event.clientY;
+            coordsSpan.textContent = `X: ${x}, Y: ${y}`;
+        });
+    </script>
+</body>
+</html>
